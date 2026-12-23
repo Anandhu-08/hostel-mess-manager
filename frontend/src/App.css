@@ -1,0 +1,281 @@
+/* =========================================
+   AUTHENTICATION & STATUS PAGES
+========================================= */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(15, 118, 110, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(15, 118, 110, 0.06), transparent 40%),
+    var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(10px) scale(1.03);
+  }
+}
+
+.auth-decoration {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(15, 118, 110, 0.08);
+  animation: floatSlow 10s ease-in-out infinite;
+}
+
+.decoration-one {
+  width: 360px;
+  height: 360px;
+  top: -160px;
+  right: -120px;
+}
+
+.decoration-two {
+  width: 280px;
+  height: 280px;
+  bottom: -130px;
+  left: -100px;
+  animation-delay: -5s;
+}
+
+.auth-card,
+.status-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 34px;
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-brand {
+  text-align: center;
+}
+
+.brand-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #0f766e, #15998c);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
+}
+
+.auth-brand h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--heading);
+}
+
+.auth-brand p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.auth-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+.auth-heading {
+  margin-bottom: 20px;
+}
+
+.auth-tag {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  margin-bottom: 10px;
+}
+
+.auth-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--heading);
+}
+
+.auth-heading p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-form .alert {
+  margin-bottom: 0;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.password-toggle:hover {
+  background: var(--surface-subtle);
+  color: var(--primary);
+}
+
+.password-toggle:active {
+  transform: scale(0.92);
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+.auth-switch a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.auth-footer svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.auth-copyright {
+  position: relative;
+  z-index: 1;
+  margin-top: 18px;
+  font-size: 11px;
+  color: var(--subtle);
+  text-align: center;
+}
+
+/* Status Notice (Pending approval / Missing profile) */
+.status-card {
+  text-align: center;
+  max-width: 420px;
+}
+
+.status-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.status-icon.is-error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-card h2 {
+  font-size: 20px;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.status-card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.status-card .status-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.status-action {
+  margin-top: 22px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 20px 14px;
+  }
+
+  .auth-card,
+  .status-card {
+    padding: 28px 20px;
+    border-radius: 14px;
+  }
+
+  .auth-brand h1 {
+    font-size: 21px;
+  }
+}
